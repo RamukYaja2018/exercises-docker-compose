@@ -1,0 +1,5 @@
+docker build --platform linux/amd64 -t majaykumar7/example-backend .
+docker push majaykumar7/example-backend
+
+docker build --platform linux/amd64 -t majaykumar7/example-frontend .
+docker push majaykumar7/example-frontend
