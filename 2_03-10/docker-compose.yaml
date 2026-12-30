@@ -3,11 +3,32 @@
 
 # docker build --platform linux/amd64 -t majaykumar7/example-frontend .
 # docker push majaykumar7/example-frontend
+# services:
+#   backend:
+#     image: majaykumar7/example-backend
+#     ports:
+#       - 8080:8080
+
+#   frontend:
+#     image: majaykumar7/example-frontend
+#     ports:
+#       - 5000:5000
+#     environment:
+#       - REACT_APP_BACKEND_URL=http://localhost:8080
 services:
   backend:
     image: majaykumar7/example-backend
     ports:
       - 8080:8080
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis
+    restart: unless-stopped
 
   frontend:
     image: majaykumar7/example-frontend
